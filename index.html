@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vintage Groove</title>
+  <style>
+    :root {
+      --bg: #0f0f0c;
+      --bg-soft: #171712;
+      --paper: rgba(20, 22, 17, 0.88);
+      --paper-strong: rgba(10, 12, 9, 0.92);
+      --ink: #f3e2b3;
+      --muted: #c8b98e;
+      --accent: #b8872b;       /* amarelo torrado */
+      --accent-dark: #7a5a1f;
+      --green: #1f3b2d;        /* verde escuro */
+      --green-soft: #2b4c3c;
+      --line: rgba(243, 226, 179, 0.12);
+      --shadow: rgba(0, 0, 0, 0.35);
+      --danger: #b04d3b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      line-height: 1.5;
+      background:
+        linear-gradient(rgba(5, 6, 4, 0.82), rgba(10, 11, 8, 0.9)),
+        url("https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1600&q=80") center/cover fixed no-repeat;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 9, 7, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--ink);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .cart-btn {
+      border: 1px solid rgba(184, 135, 43, 0.35);
+      background: var(--green);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .cart-btn:hover {
+      background: var(--green-soft);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      padding: 84px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-text,
+    .hero-card,
+    .section-box,
+    .category-card,
+    .product-card,
+    .panel,
+    .newsletter,
+    .cart-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-text {
+      padding: 28px;
+      border-radius: 26px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.6rem, 5vw, 5rem);
+      line-height: 0.96;
+      color: #f1d389;
+      margin-bottom: 18px;
+    }
+
+    .hero-text p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      font-weight: 700;
+      transition: 0.25s ease;
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn.secondary {
+      border-color: var(--green-soft);
+      background: rgba(31, 59, 45, 0.35);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px var(--shadow);
+    }
+
+    .hero-card {
+      border-radius: 28px;
+      padding: 18px;
+      overflow: hidden;
+      position: relative;
+      min-height: 420px;
+    }
+
+    .hero-card::before {
+      content: "VINTAGE";
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 4rem;
+      color: rgba(243, 226, 179, 0.05);
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .hero-image {
+      height: 290px;
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(243, 226, 179, 0.08);
+    }
+
+    .hero-image img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mini-copy {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--muted);
+      padding: 4px 8px;
+    }
+
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-box {
+      border-radius: 28px;
+      padding: 28px;
+    }
+
+    .section-title {
+      margin-bottom: 24px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: #f1d389;
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .category-card {
+      border-radius: 22px;
+      overflow: hidden;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .category-image {
+      height: 230px;
+      overflow: hidden;
+    }
+
+    .category-image img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .category-card:hover .category-image img {
+      transform: scale(1.05);
+    }
+
+    .category-body {
+      padding: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(184, 135, 43, 0.18);
+      color: #f1d389;
+      border: 1px solid rgba(184, 135, 43, 0.25);
+    }
+
+    .category-body h3,
+    .product-body h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .category-body p,
+    .product-body p,
+    .panel p {
+      color: var(--muted);
+    }
+
+    .products-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      transition: 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-image {
+      height: 240px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .product-image img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-body {
+      padding: 18px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #f1d389;
+    }
+
+    .buy-btn {
+      border: none;
+      background: var(--accent);
+      color: #111;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .buy-btn:hover {
+      background: #d09a34;
+      transform: translateY(-1px);
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .panel h2 {
+      color: #f1d389;
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(31, 59, 45, 0.32);
+      border: 1px solid rgba(243, 226, 179, 0.08);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      color: #f1d389;
+    }
+
+    .newsletter {
+      text-align: center;
+      border-radius: 26px;
+      padding: 36px 20px;
+    }
+
+    .newsletter h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #f1d389;
+    }
+
+    .newsletter p {
+      color: var(--muted);
+    }
+
+    .newsletter-form {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter input {
+      width: min(360px, 90%);
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      outline: none;
+      font-family: inherit;
+      background: rgba(255,255,255,0.05);
+      color: var(--ink);
+    }
+
+    footer {
+      padding: 28px 0 48px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(420px, 92vw);
+      height: 100vh;
+      z-index: 200;
+      padding: 22px;
+      border-left: 1px solid var(--line);
+      transition: right 0.3s ease;
+      overflow-y: auto;
+      background: var(--paper-strong);
+    }
+
+    .cart-panel.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cart-header h3 {
+      color: #f1d389;
+      font-size: 1.5rem;
+    }
+
+    .close-cart {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+    }
+
+    .cart-item img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .cart-item h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .cart-item p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .remove-btn {
+      border: none;
+      background: var(--danger);
+      color: white;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .cart-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .empty-cart {
+      color: var(--muted);
+      padding: 12px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--green);
+      color: var(--ink);
+      padding: 14px 18px;
+      border-radius: 14px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: 0.3s ease;
+      z-index: 300;
+      border: 1px solid rgba(243, 226, 179, 0.12);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about,
+      .products-grid,
+      .categories-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Vintage<span>Groove</span></a>
+
+      <nav class="nav-links">
+        <a href="#categorias">Produtos</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+        <button class="cart-btn" id="openCartBtn">Cesta (<span id="cartCount">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Estilo retrô, som autêntico e peças com alma.</h1>
+          <p>
+            Uma loja vintage com visual forte, tons escuros e uma coleção inspirada em vinis,
+            cassetes, leitores clássicos e moda com identidade.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#categorias">Ver categorias</a>
+            <a class="btn secondary" href="#sobre">Conhecer a marca</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=1200&q=80"
+              alt="Coleção vintage com vinis, cassetes e objetos musicais"
+            />
+          </div>
+          <p class="mini-copy">
+            Coleção inspirada em brechós clássicos, lojas de vinil e na cultura musical vintage.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categorias">
+      <div class="container">
+        <div class="section-box">
+          <div class="section-title">
+            <h2>Categorias</h2>
+            <p>Clica numa categoria para ver 5 produtos e adicionar à cesta.</p>
+          </div>
+
+          <div class="categories-grid" id="categoriesGrid">
+            <article class="category-card" data-category="roupas">
+              <div class="category-image">
+                <img
+                  src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+                  alt="Categoria roupas vintage"
+                />
+              </div>
+              <div class="category-body">
+                <span class="tag">Roupas</span>
+                <h3>Moda Vintage</h3>
+                <p>Peças clássicas, tecidos marcantes e estilo retrô com personalidade.</p>
+              </div>
+            </article>
+
+            <article class="category-card" data-category="musica">
+              <div class="category-image">
+                <img
+                  src="https://images.unsplash.com/photo-1461783436728-0a9217714694?auto=format&fit=crop&w=900&q=80"
+                  alt="Categoria música vintage"
+                />
+              </div>
+              <div class="category-body">
+                <span class="tag">Música</span>
+                <h3>Discos & Coleções</h3>
+                <p>Vinis, CDs e compilações para amantes do som clássico.</p>
+              </div>
+            </article>
+
+            <article class="category-card" data-category="leitores">
+              <div class="category-image">
+                <img
+                  src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80"
+                  alt="Categoria leitores de música vintage"
+                />
+              </div>
+              <div class="category-body">
+                <span class="tag">Leitores</span>
+                <h3>Leitores Retro</h3>
+                <p>Leitores de vinil, cassete e som com visual nostálgico.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="produtosCategoria">
+      <div class="container">
+        <div class="section-box">
+          <div class="products-header">
+            <div class="section-title" style="margin-bottom:0;">
+              <h2 id="productsTitle">Produtos</h2>
+              <p id="productsSubtitle">Escolha os seus favoritos.</p>
+            </div>
+            <button class="btn" id="backToCategories">Voltar às categorias</button>
+          </div>
+
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="colecao">
+      <div class="container about">
+        <div class="panel">
+          <h2>Conceito da loja</h2>
+          <p>
+            O projeto junta moda vintage, cultura musical e aparelhos retrô numa experiência de compra
+            mais imersiva. A estética agora segue uma linha mais escura, elegante e colecionável.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>15</strong>
+              <span>Produtos base</span>
+            </div>
+            <div class="stat">
+              <strong>3</strong>
+              <span>Categorias</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Estilo retrô</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="sobre">
+          <h2>Foco em conversão</h2>
+          <p>
+            Cada categoria abre uma seleção direta com imagem, nome, descrição, preço e ação de compra.
+            Isso simplifica a navegação e leva o utilizador mais depressa até à cesta.
+          </p>
+          <br />
+          <p>
+            Depois podes ligar esta base a checkout real, Stripe, Shopify, WhatsApp ou formulário de encomenda.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="newsletter" id="contato">
+          <h2>Recebe novidades da coleção vintage</h2>
+          <p>Capta leads e promove lançamentos, descontos e peças exclusivas.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="emailInput" placeholder="Digite o seu email" required />
+            <button class="btn primary" type="submit">Inscrever</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 VintageGroove — Loja vintage com catálogo e cesta.</p>
+    </div>
+  </footer>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>A tua cesta</h3>
+      <button class="close-cart" id="closeCartBtn">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">€0</span>
+      </div>
+      <button class="btn primary" style="width:100%;">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const productsData = {
+      roupas: [
+        {
+          id: 1,
+          category: "Roupas",
+          name: "Jaqueta Classic 79",
+          description: "Jaqueta vintage de corte clássico para looks urbanos retrô.",
+          price: 89,
+          image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 2,
+          category: "Roupas",
+          name: "Vestido Velvet Moon",
+          description: "Vestido elegante com inspiração nas décadas douradas.",
+          price: 74,
+          image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 3,
+          category: "Roupas",
+          name: "Camisa Old Town",
+          description: "Camisa de visual nostálgico com acabamento clássico.",
+          price: 49,
+          image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 4,
+          category: "Roupas",
+          name: "Saia Heritage Line",
+          description: "Peça inspirada em boutiques vintage com toque refinado.",
+          price: 58,
+          image: "https://images.unsplash.com/photo-1583496661160-fb5886a13d77?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 5,
+          category: "Roupas",
+          name: "Casaco Retro Noir",
+          description: "Casaco escuro de presença forte para coleções premium.",
+          price: 112,
+          image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      musica: [
+        {
+          id: 6,
+          category: "Música",
+          name: "Disco Golden Soul",
+          description: "Vinil com visual colecionável para fãs de soul clássico.",
+          price: 29,
+          image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 7,
+          category: "Música",
+          name: "Pack Jazz & Blues",
+          description: "Seleção musical com atmosfera quente e intemporal.",
+          price: 39,
+          image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 8,
+          category: "Música",
+          name: "Coleção Vinyl Nights",
+          description: "Coleção de vinis para vitrines e amantes de analógico.",
+          price: 44,
+          image: "https://images.unsplash.com/photo-1461783436728-0a9217714694?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 9,
+          category: "Música",
+          name: "CD Retro Sessions",
+          description: "Compilação em CD com estética vintage e capa nostálgica.",
+          price: 19,
+          image: "https://images.unsplash.com/photo-1619983081563-430f63602796?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 10,
+          category: "Música",
+          name: "Cassete Midnight Tape",
+          description: "Cassete colecionável para clientes que adoram nostalgia.",
+          price: 17,
+          image: "https://images.unsplash.com/photo-1571330735066-03aaa9429d89?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      leitores: [
+        {
+          id: 11,
+          category: "Leitores",
+          name: "Player RetroWave",
+          description: "Leitor de música com visual nostálgico para destaque.",
+          price: 149,
+          image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 12,
+          category: "Leitores",
+          name: "Studio Cassette One",
+          description: "Leitor de cassete com estética retrô e presença forte.",
+          price: 119,
+          image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 13,
+          category: "Leitores",
+          name: "Turntable Heritage",
+          description: "Gira-discos vintage para uma experiência clássica.",
+          price: 189,
+          image: "https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 14,
+          category: "Leitores",
+          name: "Radio Classic Wood",
+          description: "Rádio com acabamento madeira e design intemporal.",
+          price: 96,
+          image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 15,
+          category: "Leitores",
+          name: "CD Deck Revival",
+          description: "Leitor de CD de estética minimal e inspiração vintage.",
+          price: 129,
+          image: "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    };
+
+    const categoryTitles = {
+      roupas: "Produtos da categoria: Roupas",
+      musica: "Produtos da categoria: Música",
+      leitores: "Produtos da categoria: Leitores"
+    };
+
+    const categoryDescriptions = {
+      roupas: "5 peças selecionadas com identidade vintage.",
+      musica: "5 artigos musicais para amantes de coleção e nostalgia.",
+      leitores: "5 leitores retro para som com personalidade."
+    };
+
+    const categoriesGrid = document.getElementById("categoriesGrid");
+    const productsSection = document.getElementById("produtosCategoria");
+    const productsGrid = document.getElementById("productsGrid");
+    const productsTitle = document.getElementById("productsTitle");
+    const productsSubtitle = document.getElementById("productsSubtitle");
+    const backToCategories = document.getElementById("backToCategories");
+    const newsletterForm = document.getElementById("newsletterForm");
+    const emailInput = document.getElementById("emailInput");
+    const toast = document.getElementById("toast");
+
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartPanel = document.getElementById("cartPanel");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartCount = document.getElementById("cartCount");
+
+    let cart = [];
+
+    categoriesGrid.addEventListener("click", (event) => {
+      const card = event.target.closest(".category-card");
+      if (!card) return;
+
+      const category = card.dataset.category;
+      renderProducts(category);
+      productsSection.classList.remove("hidden");
+      productsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    backToCategories.addEventListener("click", () => {
+      document.getElementById("categorias").scrollIntoView({ behavior: "smooth" });
+    });
+
+    function renderProducts(categoryKey) {
+      const products = productsData[categoryKey] || [];
+      productsTitle.textContent = categoryTitles[categoryKey] || "Produtos";
+      productsSubtitle.textContent = categoryDescriptions[categoryKey] || "";
+
+      productsGrid.innerHTML = products.map(product => `
+        <article class="product-card">
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}">
+          </div>
+          <div class="product-body">
+            <span class="tag">${product.category}</span>
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+            <div class="price-row">
+              <span class="price">€${product.price}</span>
+              <button class="buy-btn" data-id="${product.id}" data-category-key="${categoryKey}">
+                Add à cesta
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    productsGrid.addEventListener("click", (event) => {
+      const button = event.target.closest(".buy-btn");
+      if (!button) return;
+
+      const productId = Number(button.dataset.id);
+      const categoryKey = button.dataset.categoryKey;
+      const product = productsData[categoryKey].find(item => item.id === productId);
+
+      if (product) {
+        addToCart(product);
+      }
+    });
+
+    function addToCart(product) {
+      cart.push(product);
+      updateCartUI();
+      showToast(`${product.name} foi adicionado à cesta.`);
+    }
+
+    function updateCartUI() {
+      cartCount.textContent = cart.length;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `<p class="empty-cart">A cesta está vazia.</p>`;
+        cartTotal.textContent = "€0";
+        return;
+      }
+
+      cartItems.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div>
+            <h4>${item.name}</h4>
+            <p>${item.category}</p>
+            <p>€${item.price}</p>
+          </div>
+          <button class="remove-btn" data-index="${index}">Remover</button>
+        </div>
+      `).join("");
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      cartTotal.textContent = `€${total}`;
+    }
+
+    cartItems.addEventListener("click", (event) => {
+      const button = event.target.closest(".remove-btn");
+      if (!button) return;
+
+      const index = Number(button.dataset.index);
+      const removed = cart[index];
+      cart.splice(index, 1);
+      updateCartUI();
+
+      if (removed) {
+        showToast(`${removed.name} foi removido da cesta.`);
+      }
+    });
+
+    openCartBtn.addEventListener("click", () => {
+      cartPanel.classList.add("open");
+    });
+
+    closeCartBtn.addEventListener("click", () => {
+      cartPanel.classList.remove("open");
+    });
+
+    newsletterForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = emailInput.value.trim();
+
+      if (!email) {
+        showToast("Digite um email válido.");
+        return;
+      }
+
+      showToast(`Obrigado. ${email} foi registado.`);
+      newsletterForm.reset();
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toast._timeout);
+      toast._timeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+
+    updateCartUI();
+  </script>
+</body>
+</html>
